@@ -103,8 +103,8 @@ module.exports = NodeHelper.create({
             this.refresh();
           } else {
             console.info(status["message"] + " (code " + code + ") Re-requesting authorization!");
-            this.access_token = null;
-            this.refresh_token = null;
+            // Keep the current tokens: if this error was transient, the next
+            // refresh can still succeed without a new PIN authorization.
             this.getPin();
           }
 
@@ -168,8 +168,8 @@ module.exports = NodeHelper.create({
 
               //Refreshing error, so we need a new PIN authorization
               console.info(reply["error_description"] + " Re-requesting authorization!");
-              this.access_token = null;
-              this.refresh_token = null;
+              // Keep the current tokens: if this error was transient, the
+              // next refresh can still succeed without a new PIN authorization.
               //get a new pin!
               this.getPin();
               break;
